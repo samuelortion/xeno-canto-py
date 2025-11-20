@@ -35,3 +35,4 @@ v3.0.0	Aug 9, 2022			-- Added asynchronous downloading of recordings.
 				-- Updated README.
 				-- Added further comments and console messages explaining code functionality.
 				-- Added checking for existence of directory to prevent errors.
+v?  Nov 20, 2025 -- Support Xeno-Canto API v3

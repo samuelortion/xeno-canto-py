@@ -24,6 +24,18 @@ The only file required for operation is `xenocanto.py`, so feel free to remove t
 **WARNING:** Please exercise caution using `test.py` as executing the tests via `unittest` or other test harness will delete any `dataset` folder in the working directory following completion of the tests.
 ## Usage
 The xeno-canto-py wrapper supports the retrieval of metadata and audio from the xeno-canto database, as well as library management functions such as deletion of recordings matching input tags, removal of folders with an insufficient amount of audio recordings and generation of a single JSON metadata file for a given path containing xeno-canto audio recordings. Examples of command usage are given below.
+You will need a Xeno-Canto API key (available on your Xeno-Canto account). An os environnement variable named `XENO_CANTO_API_KEY` should be set with your key.
+A convenient way is to set a `.env` file with the following content:
+
+```text
+XENO_CANTO_API_KEY=<your key>
+```
+
+And before importing xenocanto, with `python-dotenv` installed, run:
+```python
+from dotenv import load_dotenv
+load_dotenv()
+```
 
 ---
 **Metadata Download**

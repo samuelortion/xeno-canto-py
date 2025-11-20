@@ -12,6 +12,10 @@ import aiofiles
 import aiohttp
 
 
+
+assert "XENO_CANTO_API_KEY" in os.environ, "`XENO_CANTO_API_KEY' environment variable should be set to use Xeno-Canto API"
+XENO_CANTO_API_KEY = os.environ["XENO_CANTO_API_KEY"]
+
 # TODO:
 #   [X] Log messages to console
 #   [ ] Add sono image download capabilities
@@ -52,8 +56,8 @@ def metadata(filt):
 
     # Save all pages of the JSON response
     while page < (page_num + 1):
-        url = ('https://www.xeno-canto.org/api/2/recordings?'
-               'query={0}&page={1}'.format(query, page))
+        url = ('https://www.xeno-canto.org/api/3/recordings?'
+               'query={0}&page={1}&key={2}'.format(query, page, XENO_CANTO_API_KEY))
         try:
             r = request.urlopen(url)
         except error.HTTPError as e:
